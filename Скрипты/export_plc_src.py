@@ -32,12 +32,7 @@ from __future__ import print_function
 import os
 import codecs
 import re
-import datetime
-
 PRAGMA_RE = re.compile(r"^\s*\{[^}]*\}\s*")
-
-# Единая метка времени на весь запуск экспорта (одинаковая во всех файлах).
-EXPORT_TIMESTAMP = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
 # Имена служебных узлов дерева, которые не нужно показывать в поле Path
 # (сравнение без учёта регистра). Сами узлы всё равно обходятся -- пропускаются
@@ -197,7 +192,6 @@ def build_header(project_name, device_name, path_parts, obj_name, type_label):
      Path       : Application/Logic/Motion
      Name       : FB_Axis
      Type       : FUNCTION_BLOCK
-     Exported   : 2026-07-30 14:32:18
     ===============================================================================
     *)
     """
@@ -211,7 +205,6 @@ def build_header(project_name, device_name, path_parts, obj_name, type_label):
         " Path       : %s" % rel_path,
         " Name       : %s" % obj_name,
         " Type       : %s" % type_label,
-        " Exported   : %s" % EXPORT_TIMESTAMP,
         sep,
         "*)",
         "",
