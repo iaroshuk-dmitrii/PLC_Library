@@ -5,11 +5,15 @@
  Path       : Filters
  Name       : MultipleClick
  Type       : FUNCTION_BLOCK
- Exported   : 2026-07-31 11:16:16
 ===============================================================================
 *)
 
 FUNCTION_BLOCK MultipleClick
+(*
+	Детектор серии кликов кнопки (одиночный/двойной/тройной клик).
+	Считает нажатия, пока пауза между ними не превысит TimeToWait, затем фиксирует
+	результат на выходах Click1/Click2/Click3 на время TimeRelease.
+*)
 VAR_INPUT
 	In: BOOL;(* Вход кнопки *)
 	TimeToWait: TIME:=T#500MS; (* Максимальное время между нажатиями *)

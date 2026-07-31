@@ -5,7 +5,6 @@
  Path       : Общие
  Name       : STATUS_ANALOG_M
  Type       : FUNCTION_BLOCK
- Exported   : 2026-07-31 11:16:16
 ===============================================================================
 *)
 
@@ -13,7 +12,7 @@ FUNCTION_BLOCK STATUS_ANALOG_M
 (*
 	Модуль формирования статуса
 	Гистерезис по отключению и задержка по включению, вход типа REAL
-	
+
 	-1 - нет связи с датчиком
 	 0 - не определено
 	 1 - норма
@@ -23,31 +22,31 @@ FUNCTION_BLOCK STATUS_ANALOG_M
 	 5 - аварийный по верхнему уровню
 *)
 VAR_INPUT
-	Input: REAL;
-	fail_hi: REAL:=3.402823466E+38;
-	delta_fail_hi: REAL := 0;
-	time_fail_hi: TIME :=t#0s;
-	warn_hi: REAL:=3.402823466E+38;
-	delta_warn_hi: REAL := 0;
-	time_warn_hi: TIME :=t#0s;
-	warn_low: REAL:=-3.402823466E+38;
-	delta_warn_low: REAL := 0;
-	time_warn_low: TIME :=t#0s;
-	fail_low: REAL:=-3.402823466E+38;
-	delta_fail_low: REAL := 0;
-	time_fail_low: TIME :=t#0s;
-	no_signal: REAL:=-3.402823466E+38;
-	delta_no_signal: REAL := 0;
-	time_no_signal: TIME :=T#0S;
-	
-	In_fail_hi: BOOL := FALSE;
-	In_warn_hi: BOOL := FALSE;
-	In_warn_low: BOOL := FALSE;
-	In_fail_low: BOOL := FALSE;
-	In_no_signal: BOOL := FALSE;
+	Input: REAL; (* Контролируемое значение *)
+	fail_hi: REAL:=3.402823466E+38; (* Порог аварии по верхнему уровню *)
+	delta_fail_hi: REAL := 0; (* Гистерезис возврата из fail_hi (снятие при Input < fail_hi - delta_fail_hi) *)
+	time_fail_hi: TIME :=t#0s; (* Выдержка времени на срабатывание fail_hi *)
+	warn_hi: REAL:=3.402823466E+38; (* Порог предупреждения по верхнему уровню *)
+	delta_warn_hi: REAL := 0; (* Гистерезис возврата из warn_hi *)
+	time_warn_hi: TIME :=t#0s; (* Выдержка времени на срабатывание warn_hi *)
+	warn_low: REAL:=-3.402823466E+38; (* Порог предупреждения по нижнему уровню *)
+	delta_warn_low: REAL := 0; (* Гистерезис возврата из warn_low *)
+	time_warn_low: TIME :=t#0s; (* Выдержка времени на срабатывание warn_low *)
+	fail_low: REAL:=-3.402823466E+38; (* Порог аварии по нижнему уровню *)
+	delta_fail_low: REAL := 0; (* Гистерезис возврата из fail_low *)
+	time_fail_low: TIME :=t#0s; (* Выдержка времени на срабатывание fail_low *)
+	no_signal: REAL:=-3.402823466E+38; (* Порог отсутствия связи с датчиком *)
+	delta_no_signal: REAL := 0; (* Гистерезис возврата из no_signal *)
+	time_no_signal: TIME :=T#0S; (* Выдержка времени на срабатывание no_signal *)
+
+	In_fail_hi: BOOL := FALSE; (* Принудительная установка статуса fail_hi извне *)
+	In_warn_hi: BOOL := FALSE; (* Принудительная установка статуса warn_hi извне *)
+	In_warn_low: BOOL := FALSE; (* Принудительная установка статуса warn_low извне *)
+	In_fail_low: BOOL := FALSE; (* Принудительная установка статуса fail_low извне *)
+	In_no_signal: BOOL := FALSE; (* Принудительная установка статуса no_signal извне *)
 END_VAR
 VAR_OUTPUT
-	Status: AnalogValueState;
+	Status: AnalogValueState; (* Итоговый статус аналогового значения *)
 END_VAR
 VAR
 	fail_hi_st: BOOL;

@@ -5,19 +5,20 @@
  Path       : Filters
  Name       : RunMiddleArifm
  Type       : FUNCTION_BLOCK
- Exported   : 2026-07-31 11:16:16
 ===============================================================================
 *)
 
 FUNCTION_BLOCK RunMiddleArifm
-(* Скользящая средняя *)
+(*
+Скользящая средняя
+*)
 VAR_INPUT
-	In : REAL;
+	In : REAL; (* Входное значение *)
 	N : INT:=32; (* Размер выборки 0...32 *)
-	RST : BOOL;
+	RST : BOOL; (* Сброс/переинициализация буфера текущим значением In *)
 END_VAR
 VAR_OUTPUT
-	Y : REAL;
+	Y : REAL; (* Значение скользящей средней *)
 END_VAR
 VAR
 	init: BOOL;

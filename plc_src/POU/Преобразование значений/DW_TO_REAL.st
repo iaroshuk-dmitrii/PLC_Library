@@ -5,13 +5,13 @@
  Path       : Преобразование значений
  Name       : DW_TO_REAL
  Type       : FUNCTION
- Exported   : 2026-07-31 11:16:16
 ===============================================================================
 *)
 
 FUNCTION DW_TO_REAL : REAL
+(* Побитовое переинтерпретирование DWORD как REAL (без преобразования значения) *)
 VAR_INPUT
-	X : DWORD;
+	X : DWORD; (* Значение для переинтерпретации *)
 END_VAR
 VAR
 	pt : POINTER TO REAL;

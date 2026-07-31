@@ -5,18 +5,19 @@
  Path       : Общие
  Name       : Status_SU_Connect
  Type       : FUNCTION_BLOCK
- Exported   : 2026-07-31 11:16:16
 ===============================================================================
 *)
 
 FUNCTION_BLOCK Status_SU_Connect
-(* Статус связи с СВУ  по серцебиению*)
+(*
+	Статус связи с СВУ  по серцебиению
+*)
 VAR_INPUT
-	HeartBit: BOOL;
-	T_Pulse: TIME;
+	HeartBit: BOOL; (* Сигнал "сердцебиения" от СВУ *)
+	T_Pulse: TIME; (* Максимально допустимая длительность одного состояния HeartBit *)
 END_VAR
 VAR_OUTPUT
-	ERROR_CONNECT: BOOL;
+	ERROR_CONNECT: BOOL; (* Флаг ошибки связи: HeartBit не меняется дольше T_Pulse *)
 END_VAR
 VAR
 	TON_SU_1: TON;

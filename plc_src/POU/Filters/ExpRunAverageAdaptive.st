@@ -5,7 +5,6 @@
  Path       : Filters
  Name       : ExpRunAverageAdaptive
  Type       : FUNCTION
- Exported   : 2026-07-31 11:16:16
 ===============================================================================
 *)
 

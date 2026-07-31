@@ -5,19 +5,20 @@
  Path       : Общие
  Name       : Status_Connect_Counter
  Type       : FUNCTION_BLOCK
- Exported   : 2026-07-31 11:16:16
 ===============================================================================
 *)
 
 FUNCTION_BLOCK Status_Connect_Counter
-(* Статус связи с СВУ  по счетчику*)
+(*
+	Статус связи с СВУ  по счетчику
+*)
 VAR_INPUT
-	Counter: WORD; 
-	T_Error: TIME; (* время для диагностирования ошибки*)
+	Counter: WORD; (* Счетчик, инкрементируемый удаленным устройством (СВУ) *)
+	T_Error: TIME; (* Время отсутствия изменений счетчика для диагностики обрыва связи *)
 END_VAR
 VAR_OUTPUT
-	CounterIsChanged: BOOL;
-	ERROR_CONNECT: BOOL;
+	CounterIsChanged: BOOL; (* Флаг: счетчик изменился в текущем цикле *)
+	ERROR_CONNECT: BOOL; (* Флаг ошибки связи: счетчик не менялся дольше T_Error *)
 END_VAR
 VAR
 	CounterOld: WORD;

@@ -5,14 +5,15 @@
  Path       : Fastwel
  Name       : DIM764_DI
  Type       : FUNCTION
- Exported   : 2026-07-31 11:16:16
 ===============================================================================
 *)
 
 FUNCTION DIM764_DI : REAL
-(*На выходе - Частота в Гц*)
+(*
+	На выходе - Частота в Гц
+*)
 VAR_INPUT
-	IN: DWORD;
+	IN: DWORD; (* Значение периода/интервала с модуля, единицы АЦП *)
 	RANGE: BYTE; (* 0-Period; 1-Interval; *)
 END_VAR
 (*----- IMPLEMENTATION -----*)
