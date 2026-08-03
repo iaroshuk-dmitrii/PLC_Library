@@ -10,7 +10,7 @@
 
 FUNCTION_BLOCK STACK_I16
 (*
-	Стек на 16 элементов типа INT
+	Стек LIFO на 16 элементов типа INT
 *)
 VAR_INPUT
 	Din : INT; (* Переменная для записи в стек *)
@@ -29,12 +29,11 @@ VAR
 	pt : INT;
 END_VAR
 VAR CONSTANT
-	n : INT := 15;	(* changing this value will chage the number of stored elements in the fifo *)
+	n : INT := 15; (* 16 элементов *)
 END_VAR
 
 (*----- IMPLEMENTATION -----*)
 IF RST THEN
-	(* asynchronous reset for the fifo *)
 	pt := 0;
 	EMPTY := TRUE;
 	FULL := FALSE;
