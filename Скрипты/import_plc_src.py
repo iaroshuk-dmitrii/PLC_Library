@@ -15,9 +15,9 @@
 # Запуск: аналогично export_plc_src.py --
 #   Tools -> Scripting -> Execute Script File, либо --runscript=...
 #
-# ПЕРЕД РЕАЛЬНЫМ ИМПОРТОМ: скрипт по умолчанию работает в режиме DRY_RUN
-# (см. ниже) -- он только печатает, что бы сделал, ничего не создавая и
-# не перезаписывая. Проверь вывод, затем поставь DRY_RUN = False.
+# Скрипт по умолчанию работает в режиме импорта.
+# Для работы в режиме DRY_RUN (где он только печатает, что бы сделал, 
+# ничего не создавая и не перезаписывая) поставь DRY_RUN = True.
 #
 # ПРЕДУПРЕЖДЕНИЕ: сигнатуры create_pou / create_method / create_property /
 # create_action / create_global_var_list / create_dut могут отличаться
@@ -73,7 +73,7 @@ def normalize_newlines(text):
 POU_TYPES = ("PROGRAM", "FUNCTION_BLOCK", "FUNCTION", "INTERFACE")
 
 # ==== НАСТРОЙКА ====
-DRY_RUN = False  # поставь False, когда убедишься, что вывод корректный
+DRY_RUN = False  # поставь True, дле тествового запуска без записи в проект, False -- реальный импорт
 MANUAL_INPUT_ROOT = r""  # пусто -- искать plc_src рядом с .project
 # =====================================================
 
