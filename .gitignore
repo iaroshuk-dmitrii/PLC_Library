@@ -41,7 +41,6 @@ _CompileInfo/
 *.git_tmp/
 
 # ---- Boot-приложение ----
-
 *.app
 *.crc
 Boot Project/
@@ -82,6 +81,21 @@ venv/
 *~
 *.swp
 *.swo
+
+# ---- Прочее ----
+**/old/*
+tools/
+libs/
+/tmp/*
+/.kilo/*
+.idea/
+.vscode/
+.pytest_cache/
+.coverage/
+.coverage.*
+.coverage.xml
+.coverage.json
+.coverage.yaml
 
 # ============================================================
 # НЕ ИГНОРИРОВАТЬ БЕЗ ПРОВЕРКИ:
